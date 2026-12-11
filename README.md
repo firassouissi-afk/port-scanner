@@ -24,6 +24,8 @@ python -m pip install -r requirements.txt
 python main.py 8000-8010 --banner
 ```
 
+There is no target-host option: every connection is made to `127.0.0.1`. Omit `--banner` for a connect-only check.
+
 ## How it works
 
 Worker threads attempt a short TCP connection to each selected port on loopback. Open connections are listed; banner reads are capped and time out quickly.
@@ -31,8 +33,10 @@ Worker threads attempt a short TCP connection to each selected port on loopback.
 ## Project structure
 
 ```text
-main.py
-tests/
+14-port-scanner/
+├── main.py
+└── tests/
+    └── test_scanner.py
 ```
 
 ## Running the tests
